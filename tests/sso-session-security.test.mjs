@@ -41,6 +41,13 @@ function tamper(cookie, segmentIndex, position = -1) {
   return parts.join(".");
 }
 
+test("session cookies and SSO intents require a configured session secret", async () => {
+  delete process.env.APP_SESSION_SECRET;
+  await assert.rejects(sso.createMainAppSessionCookie(session()), /APP_SESSION_SECRET/);
+  process.env.APP_SESSION_SECRET = "  ";
+  await assert.rejects(sso.createMainAppSsoIntent(), /APP_SESSION_SECRET/);
+});
+
 test("cookie payload is opaque: no plaintext token, account or role is visible", async () => {
   const cookie = await sso.createMainAppSessionCookie(session());
   assert.match(cookie, /^v2\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/, "必须是 v2.<iv>.<ciphertext> 的 base64url 结构");

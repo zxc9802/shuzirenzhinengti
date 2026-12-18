@@ -22,8 +22,10 @@ node_modules
 !/public/jobs/.gitkeep
 
 # Environment variables
+.env
+.env.*
 .env*.local
-.env.standalone
+!.env.example
 .settings.json
 .heygen-mcp-auth.json
 .tasks.json

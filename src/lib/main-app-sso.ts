@@ -92,7 +92,10 @@ function toArrayBuffer(value: Uint8Array): ArrayBuffer {
 }
 
 async function sessionKey(): Promise<CryptoKey> {
-  const secret = process.env.APP_SESSION_SECRET?.trim() || "default_shuziren_session_secret_key_32bytes_len";
+  const secret = process.env.APP_SESSION_SECRET?.trim();
+  if (!secret) {
+    throw new Error("APP_SESSION_SECRET is not configured.");
+  }
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(secret),
